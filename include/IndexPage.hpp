@@ -114,8 +114,8 @@ public:
   IndexPage(const IndexPage&) = delete;
   IndexPage& operator=(const IndexPage&) = delete;
 
-  IndexPage(IndexPage&&) = delete;
-  IndexPage& operator=(IndexPage&&) = delete;
+  IndexPage(IndexPage&&) noexcept = delete;
+  IndexPage& operator=(IndexPage&&) noexcept = delete;
 
 
 private:

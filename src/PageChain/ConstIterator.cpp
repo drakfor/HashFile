@@ -47,6 +47,37 @@ PageChain::ConstIterator& PageChain::ConstIterator::operator=(
 }
 
 
+PageChain::ConstIterator::ConstIterator(ConstIterator&& other) noexcept
+  : chain_(other.chain_),
+    current_offset_(other.current_offset_),
+    page_(other.page_)
+{
+  other.chain_ = nullptr;
+  other.current_offset_ = -1;
+  other.page_ = nullptr;
+}
+
+
+PageChain::ConstIterator& PageChain::ConstIterator::operator=(
+  ConstIterator&& other
+) noexcept 
+{
+  if (this != &other) {
+    delete page_;
+
+    chain_ = other.chain_;
+    current_offset_ = other.current_offset_;
+    page_ = other.page_;
+
+    other.chain_ = nullptr;
+    other.current_offset_ = -1;
+    other.page_ = nullptr;
+  }
+
+  return *this;
+}
+
+
 PageChain::ConstIterator::~ConstIterator() {
     delete page_;
 }

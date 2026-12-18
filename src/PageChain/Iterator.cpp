@@ -51,6 +51,38 @@ PageChain::Iterator& PageChain::Iterator::operator=(
 }
 
 
+PageChain::Iterator::Iterator(Iterator&& other) noexcept 
+  : chain_(other.chain_),
+    page_(other.page_),
+    current_offset_(other.current_offset_)
+{
+  other.page_ = nullptr;
+  other.chain_ = nullptr;
+  other.current_offset_ = -1;
+}
+
+
+PageChain::Iterator& 
+PageChain::Iterator::operator=(Iterator&& other) noexcept {
+  if (this != &other) {
+    if (page_) {
+      Flush();
+      delete page_;
+    }
+
+    chain_ = other.chain_;
+    current_offset_ = other.current_offset_;
+    page_ = other.page_;
+
+    other.chain_ = nullptr;
+    other.current_offset_ = -1;
+    other.page_ = nullptr;
+  }
+
+  return *this;
+}
+
+
 PageChain::Iterator& PageChain::Iterator::operator++() {
   Flush();
 

@@ -68,6 +68,9 @@ public:
     Iterator(const Iterator& other);
     Iterator& operator=(const Iterator& other);
 
+    Iterator(Iterator&& other) noexcept;
+    Iterator& operator=(Iterator&& other) noexcept;
+
     ~Iterator();
 
     reference operator*() const;
@@ -106,6 +109,9 @@ public:
 
     ConstIterator(const ConstIterator& other);
     ConstIterator& operator=(const ConstIterator& other);
+
+    ConstIterator(ConstIterator&& other) noexcept;
+    ConstIterator& operator=(ConstIterator&& other) noexcept;
 
     ~ConstIterator();
 
