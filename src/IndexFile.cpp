@@ -185,6 +185,8 @@ IndexFile::IndexFileStats IndexFile::GetStats() const {
 	IndexFileStats stats;
 
 	stats.file_size = GetFileSize();
+	stats.K = K_;
+	stats.M = M_;
 
 	for (int i = 0; i < K_; ++i) {
 		auto chain_stats = chains_[i]->GetStats();

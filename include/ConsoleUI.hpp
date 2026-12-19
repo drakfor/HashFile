@@ -3,7 +3,7 @@
 
 
 namespace ui {
-  void PrintMenu();
+	void PrintMenu();
 	void InsertRecord(HashFile& hash_file);
 	void SearchRecord(HashFile& hash_file);
 	void DeleteRecord(HashFile& hash_file);

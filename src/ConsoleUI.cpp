@@ -178,6 +178,7 @@ void ui::ShowStatistics(HashFile& hash_file) {
     << "\n========== HashFile statistics ==========\n"
 
     << "\nGeneral information:\n"
+    << "File size:              " << index.file_size << " B\n"
     << "Records count:          " << index.records_count << '\n'
     << "Segments (K):           " << index.K << '\n'
     << "Page capacity (M):      " << index.M << '\n'

@@ -17,7 +17,7 @@ public:
 	~IndexFile();
 
 	IndexFile(const IndexFile&) = delete;
-  	IndexFile& operator=(const IndexFile&) = delete;
+	IndexFile& operator=(const IndexFile&) = delete;
 
 	IndexFile(IndexFile&&) noexcept = delete;
 	IndexFile& operator=(IndexFile&&) noexcept = delete;

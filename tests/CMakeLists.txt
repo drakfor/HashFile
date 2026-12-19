@@ -16,7 +16,6 @@ add_executable(tests
     IndexFileTests.cpp
 )
 
-# FreeBlockManager — закрытый вложенный класс DataFile.
 set_source_files_properties(FreeBlockManagerTests.cpp PROPERTIES
     COMPILE_OPTIONS "-fno-access-control"
 )
